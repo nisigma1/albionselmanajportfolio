@@ -14,6 +14,16 @@
   --white: #ffffff;
   --line: #d9e4df;
   --line-dark: rgba(255, 255, 255, 0.18);
+  --inverse-text: #f8fffc;
+  --inverse-muted: rgba(255, 255, 255, 0.68);
+  --inverse-faint: rgba(255, 255, 255, 0.48);
+  --font-sans: "Aptos", "Segoe UI Variable", "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  --font-display: "Aptos Display", "Aptos", "Segoe UI Variable Display", "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --toggle-bg: rgba(255, 255, 255, 0.74);
+  --toggle-track: #dfe9e5;
+  --toggle-thumb: #0c2a33;
+  --toggle-icon: #ffffff;
   --header-height: 74px;
   --container: 1240px;
   --radius-sm: 5px;
@@ -38,6 +48,13 @@ html[data-theme="dark"] {
   --white: #132329;
   --line: #294047;
   --line-dark: rgba(255, 255, 255, 0.16);
+  --inverse-text: #f6fffb;
+  --inverse-muted: rgba(246, 255, 251, 0.72);
+  --inverse-faint: rgba(246, 255, 251, 0.52);
+  --toggle-bg: rgba(18, 38, 44, 0.92);
+  --toggle-track: #071417;
+  --toggle-thumb: #f6fffb;
+  --toggle-icon: #0b1b20;
   --shadow-soft: 0 28px 80px rgba(0, 0, 0, 0.38);
   --shadow-card: 0 18px 50px rgba(0, 0, 0, 0.28);
 }
@@ -65,8 +82,7 @@ body {
   overflow-x: clip;
   background: var(--paper);
   color: var(--ink-950);
-  font-family:
-    Inter, "Avenir Next", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.65;
   text-rendering: optimizeLegibility;
@@ -139,8 +155,7 @@ button {
   z-index: 100;
   height: var(--header-height);
   border-bottom: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(16px);
+  background: color-mix(in srgb, var(--paper) 96%, var(--white));
 }
 
 .nav-shell {
@@ -228,7 +243,7 @@ button {
   padding: 4px 12px 4px 5px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--white) 72%, transparent);
+  background: var(--toggle-bg);
   color: var(--ink-800);
   cursor: pointer;
   font-size: 0.68rem;
@@ -245,26 +260,27 @@ button {
 
 .theme-toggle-track {
   display: grid;
-  width: 34px;
-  height: 26px;
-  place-items: center;
+  width: 54px;
+  height: 28px;
+  place-items: center start;
+  padding: 2px;
   border-radius: 999px;
-  background: var(--paper-deep);
+  background: var(--toggle-track);
 }
 
 .theme-toggle-thumb {
   display: grid;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   place-items: center;
   border-radius: 50%;
-  background: var(--navy-900);
-  color: var(--white);
+  background: var(--toggle-thumb);
+  color: var(--toggle-icon);
   transition: transform 180ms ease;
 }
 
 .theme-toggle[aria-checked="true"] .theme-toggle-thumb {
-  transform: translateX(4px);
+  transform: translateX(26px);
 }
 
 .theme-toggle svg,
@@ -371,11 +387,11 @@ button {
 .hero h1 {
   margin: 0;
   color: var(--navy-900);
-  font-family: "Iowan Old Style", Baskerville, Georgia, "Times New Roman", serif;
-  font-size: clamp(4.5rem, 8vw, 7.8rem);
-  font-weight: 400;
-  letter-spacing: -0.07em;
-  line-height: 0.78;
+  font-family: var(--font-display);
+  font-size: 7rem;
+  font-weight: 720;
+  letter-spacing: 0;
+  line-height: 0.9;
 }
 
 .hero h1 span {
@@ -418,7 +434,7 @@ button {
   max-width: 610px;
   margin: 28px 0 0;
   color: var(--ink-800);
-  font-size: clamp(1rem, 1.35vw, 1.16rem);
+  font-size: 1.08rem;
   line-height: 1.72;
 }
 
@@ -519,24 +535,20 @@ button {
   position: relative;
   grid-area: portrait;
   align-self: center;
-  width: min(100%, 540px);
+  width: min(100%, 500px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--ink-950) 18%, transparent);
+  border-radius: 8px;
   margin: 0 0 0 auto;
   box-shadow: var(--shadow-soft);
-  transform: rotate(1.2deg);
-  transition: transform 320ms ease;
-}
-
-.portrait-visual:hover {
-  transform: rotate(0deg) translateY(-4px);
+  background: var(--paper-deep);
 }
 
 .portrait-frame {
-  position: relative;
-  aspect-ratio: 4 / 5;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--ink-950) 16%, transparent);
-  border-radius: 2px 2px 0 0;
-  background: var(--paper-deep);
 }
 
 .portrait-frame picture,
@@ -548,8 +560,7 @@ button {
 
 .portrait-frame img {
   object-fit: cover;
-  object-position: center 45%;
-  filter: saturate(0.82) contrast(1.03);
+  object-position: center center;
 }
 
 .portrait-wash {
@@ -557,8 +568,8 @@ button {
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(to bottom, transparent 64%, rgba(8, 29, 36, 0.24)),
-    linear-gradient(115deg, rgba(12, 38, 48, 0.07), transparent 42%);
+    linear-gradient(to bottom, transparent 62%, rgba(6, 19, 24, 0.46)),
+    linear-gradient(115deg, rgba(12, 38, 48, 0.05), transparent 42%);
   mix-blend-mode: multiply;
 }
 
@@ -571,7 +582,7 @@ button {
   justify-content: space-between;
   padding: 18px 20px;
   color: rgba(255, 255, 255, 0.88);
-  font-family: "Courier New", monospace;
+  font-family: var(--font-mono);
   font-size: 0.59rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -580,14 +591,17 @@ button {
 }
 
 .portrait-visual figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0;
   align-items: center;
-  min-height: 82px;
-  border-radius: 0 0 2px 2px;
-  background: var(--navy-900);
-  color: var(--white);
+  min-height: 76px;
+  background: rgba(7, 27, 34, 0.82);
+  color: var(--inverse-text);
 }
 
 .portrait-visual figcaption div {
@@ -604,7 +618,7 @@ button {
 }
 
 .portrait-visual figcaption span {
-  color: rgba(255, 255, 255, 0.48);
+  color: var(--inverse-faint);
 }
 
 .portrait-visual figcaption strong {
@@ -667,12 +681,27 @@ html[data-theme="dark"] .site-footer {
   background: #061114;
 }
 
+html[data-theme="dark"] .contact-section,
+html[data-theme="dark"] .contact-heading h2,
+html[data-theme="dark"] .contact-list strong {
+  color: var(--inverse-text);
+}
+
+html[data-theme="dark"] .contact-heading > p {
+  color: var(--inverse-muted);
+}
+
+html[data-theme="dark"] .section-kicker-light span:first-child,
+html[data-theme="dark"] .contact-list small {
+  color: var(--inverse-faint);
+}
+
 html[data-theme="dark"] .portrait-visual figcaption {
-  background: #17343b;
+  background: rgba(6, 17, 20, 0.86);
 }
 
 html[data-theme="dark"] .portrait-frame img {
-  filter: saturate(0.76) contrast(1.06) brightness(0.88);
+  filter: none;
 }
 
 html[data-theme="dark"] .button-secondary {
@@ -682,6 +711,8 @@ html[data-theme="dark"] .button-secondary {
 /* Shared section elements */
 .section {
   padding-block: clamp(96px, 11vw, 160px);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
 }
 
 .section-intro {
@@ -710,7 +741,7 @@ html[data-theme="dark"] .button-secondary {
 
 .section-kicker span:first-child {
   color: var(--slate-500);
-  font-family: "Courier New", monospace;
+  font-family: var(--font-mono);
   font-weight: 400;
 }
 
@@ -719,10 +750,10 @@ html[data-theme="dark"] .button-secondary {
 .contact-heading h2 {
   max-width: 14ch;
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.8rem, 5.5vw, 5.4rem);
-  font-weight: 400;
-  letter-spacing: -0.055em;
+  font-family: var(--font-display);
+  font-size: 4.7rem;
+  font-weight: 700;
+  letter-spacing: 0;
   line-height: 0.98;
 }
 
@@ -753,7 +784,7 @@ html[data-theme="dark"] .button-secondary {
 .profile-copy p {
   margin: 0;
   color: var(--ink-800);
-  font-size: clamp(1.08rem, 1.6vw, 1.3rem);
+  font-size: 1.16rem;
   line-height: 1.75;
 }
 
@@ -852,7 +883,7 @@ html[data-theme="dark"] .button-secondary {
 
 .timeline-meta p {
   margin: 0;
-  font-family: "Courier New", monospace;
+  font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -885,10 +916,10 @@ html[data-theme="dark"] .button-secondary {
 .timeline-content > h3 {
   margin: 0 0 42px;
   color: var(--navy-900);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2rem, 4vw, 3.6rem);
-  font-weight: 400;
-  letter-spacing: -0.045em;
+  font-family: var(--font-display);
+  font-size: 3.2rem;
+  font-weight: 700;
+  letter-spacing: 0;
   line-height: 1;
 }
 
@@ -914,7 +945,7 @@ html[data-theme="dark"] .button-secondary {
 .role-heading > span {
   padding-top: 3px;
   color: var(--slate-500);
-  font-family: "Courier New", monospace;
+  font-family: var(--font-mono);
   font-size: 0.68rem;
 }
 
@@ -963,7 +994,7 @@ html[data-theme="dark"] .button-secondary {
 /* Expertise */
 .expertise-section {
   background: var(--navy-900);
-  color: var(--white);
+  color: var(--inverse-text);
 }
 
 .expertise-section .section-kicker {
@@ -995,7 +1026,7 @@ html[data-theme="dark"] .button-secondary {
 
 .expertise-group header span {
   color: rgba(255, 255, 255, 0.36);
-  font-family: "Courier New", monospace;
+  font-family: var(--font-mono);
   font-size: 0.68rem;
 }
 
@@ -1056,7 +1087,7 @@ html[data-theme="dark"] .button-secondary {
   display: flex;
   justify-content: space-between;
   color: var(--slate-500);
-  font-family: "Courier New", monospace;
+  font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1075,10 +1106,10 @@ html[data-theme="dark"] .button-secondary {
   max-width: 12ch;
   margin: 0;
   color: var(--navy-900);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.1rem, 4vw, 3.7rem);
-  font-weight: 400;
-  letter-spacing: -0.05em;
+  font-family: var(--font-display);
+  font-size: 3.3rem;
+  font-weight: 700;
+  letter-spacing: 0;
   line-height: 1.05;
 }
 
@@ -1114,7 +1145,7 @@ html[data-theme="dark"] .button-secondary {
 
 .certification-row > div:first-child p {
   margin: 0;
-  font-family: "Courier New", monospace;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
 }
@@ -1162,7 +1193,7 @@ html[data-theme="dark"] .button-secondary {
 
 .compact-grid h2 {
   margin-top: 38px;
-  font-size: clamp(2.5rem, 4.5vw, 4.6rem);
+  font-size: 4.1rem;
 }
 
 .language-list {
@@ -1219,7 +1250,7 @@ html[data-theme="dark"] .button-secondary {
 
 .interests-panel li span {
   color: var(--slate-500);
-  font-family: "Courier New", monospace;
+  font-family: var(--font-mono);
   font-size: 0.65rem;
 }
 
@@ -1227,9 +1258,11 @@ html[data-theme="dark"] .button-secondary {
 .contact-section {
   position: relative;
   padding-block: clamp(100px, 12vw, 170px);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 780px;
   overflow: hidden;
-  background: var(--navy-950);
-  color: var(--white);
+  background: var(--paper);
+  color: var(--ink-950);
 }
 
 .contact-section::after {
@@ -1238,7 +1271,7 @@ html[data-theme="dark"] .button-secondary {
   left: 50%;
   width: 1px;
   height: 100%;
-  background: var(--line-dark);
+  background: var(--line);
   content: "";
 }
 
@@ -1255,25 +1288,25 @@ html[data-theme="dark"] .button-secondary {
 }
 
 .section-kicker-light span:first-child {
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--slate-500);
 }
 
 .contact-heading h2 {
   margin-top: 42px;
-  color: var(--white);
-  font-size: clamp(4rem, 7vw, 7rem);
+  color: var(--navy-900);
+  font-size: 6.2rem;
 }
 
 .contact-heading > p {
   max-width: 520px;
   margin: 32px 0 0;
-  color: rgba(255, 255, 255, 0.62);
+  color: var(--slate-600);
   font-size: 1rem;
 }
 
 .contact-list {
   align-self: end;
-  border-top: 1px solid var(--line-dark);
+  border-top: 1px solid var(--line);
   font-style: normal;
 }
 
@@ -1284,7 +1317,7 @@ html[data-theme="dark"] .button-secondary {
   gap: 18px;
   align-items: center;
   min-height: 94px;
-  border-bottom: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line);
 }
 
 .contact-list > a {
@@ -1303,7 +1336,7 @@ html[data-theme="dark"] .button-secondary {
   width: 38px;
   height: 38px;
   place-items: center;
-  border: 1px solid var(--line-dark);
+  border: 1px solid var(--line);
   border-radius: 50%;
 }
 
@@ -1318,7 +1351,7 @@ html[data-theme="dark"] .button-secondary {
 
 .contact-list small {
   margin-bottom: 3px;
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--slate-500);
   font-size: 0.63rem;
   font-weight: 650;
   letter-spacing: 0.11em;
@@ -1327,9 +1360,9 @@ html[data-theme="dark"] .button-secondary {
 
 .contact-list strong {
   overflow-wrap: anywhere;
-  color: inherit;
-  font-size: clamp(0.88rem, 1.4vw, 1rem);
-  font-weight: 600;
+  color: var(--ink-950);
+  font-size: 1rem;
+  font-weight: 720;
 }
 
 .contact-list > a > svg {
@@ -1391,7 +1424,7 @@ html[data-theme="dark"] .button-secondary {
   }
 
   .hero h1 {
-    font-size: clamp(4rem, 9vw, 6.5rem);
+    font-size: 6.2rem;
   }
 
   .portrait-visual {
@@ -1510,13 +1543,14 @@ html[data-theme="dark"] .button-secondary {
     min-height: 64px;
     border-bottom: 1px solid var(--line);
     color: var(--navy-900);
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-display);
     font-size: 1.55rem;
+    font-weight: 700;
   }
 
   .mobile-menu nav a span {
     color: var(--slate-500);
-    font-family: "Courier New", monospace;
+    font-family: var(--font-mono);
     font-size: 0.62rem;
   }
 
@@ -1579,7 +1613,7 @@ html[data-theme="dark"] .button-secondary {
   }
 
   .hero h1 {
-    font-size: clamp(4.2rem, 16vw, 7rem);
+    font-size: 5.6rem;
   }
 
   .hero-statement {
@@ -1733,8 +1767,8 @@ html[data-theme="dark"] .button-secondary {
   }
 
   .hero h1 {
-    font-size: clamp(3.65rem, 19.5vw, 5.4rem);
-    line-height: 0.82;
+    font-size: 4.3rem;
+    line-height: 0.92;
   }
 
   .hero h1 span:last-child {
@@ -1836,7 +1870,7 @@ html[data-theme="dark"] .button-secondary {
 
   .section-intro h2,
   .compact-grid h2 {
-    font-size: clamp(2.45rem, 12vw, 3.7rem);
+    font-size: 3.25rem;
   }
 
   .section-kicker {
@@ -1902,7 +1936,7 @@ html[data-theme="dark"] .button-secondary {
   }
 
   .contact-heading h2 {
-    font-size: clamp(3.7rem, 17vw, 5.5rem);
+    font-size: 4.2rem;
   }
 
   .contact-list > a,

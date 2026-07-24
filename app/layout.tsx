@@ -22,9 +22,9 @@ export const metadata: Metadata = {
     lastName: "Selmanaj",
     images: [
       {
-        url: "/albion-selmanaj-portrait.webp",
-        width: 900,
-        height: 1200,
+        url: "/albion-selmanaj-portrait-square.jpg",
+        width: 960,
+        height: 960,
         alt: `Portrait of ${portfolio.person.name}`,
       },
     ],

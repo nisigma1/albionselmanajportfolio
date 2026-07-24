@@ -41,7 +41,7 @@ export default function Home() {
     "@type": "Person",
     name: portfolio.person.name,
     url: metadataContent.siteUrl,
-    image: `${metadataContent.siteUrl}/albion-selmanaj-portrait.webp`,
+    image: `${metadataContent.siteUrl}/albion-selmanaj-portrait-square.jpg`,
     jobTitle: portfolio.person.title,
     email: `mailto:${portfolio.person.email}`,
     telephone: portfolio.person.phoneDisplay,
@@ -88,17 +88,15 @@ export default function Home() {
             <figure className="portrait-visual">
               <div className="portrait-frame">
                 <picture>
-                  <source
-                    srcSet="/albion-selmanaj-portrait.webp"
-                    type="image/webp"
-                  />
                   <img
-                    src="/albion-selmanaj-portrait.jpg"
-                    width="1200"
-                    height="1600"
+                    src="/albion-selmanaj-portrait-square.jpg"
+                    width="960"
+                    height="960"
                     alt={`Portrait of ${portfolio.person.name}`}
                     fetchPriority="high"
+                    loading="eager"
                     decoding="async"
+                    sizes="(max-width: 860px) calc(100vw - 36px), 500px"
                   />
                 </picture>
                 <div className="portrait-wash" aria-hidden="true" />
