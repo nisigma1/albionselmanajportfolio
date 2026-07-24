@@ -1,14 +1,36 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { portfolio } from "@/data/portfolio";
-import { Close, Menu } from "./icons";
+import { Close, Menu, Moon, Sun } from "./icons";
 
 export function SiteNavigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("profile");
+  const isDark = useSyncExternalStore(
+    (onStoreChange) => {
+      window.addEventListener("albion-theme-change", onStoreChange);
+      return () => window.removeEventListener("albion-theme-change", onStoreChange);
+    },
+    () => document.documentElement.dataset.theme === "dark",
+    () => false,
+  );
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("albion-theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const nextTheme = savedTheme === "dark" || (!savedTheme && prefersDark) ? "dark" : "light";
+    document.documentElement.dataset.theme = nextTheme;
+  }, []);
+
+  const toggleTheme = () => {
+    const nextTheme = isDark ? "light" : "dark";
+    document.documentElement.dataset.theme = nextTheme;
+    window.localStorage.setItem("albion-theme", nextTheme);
+    window.dispatchEvent(new Event("albion-theme-change"));
+  };
 
   useEffect(() => {
     const sections = portfolio.navigation
@@ -96,21 +118,36 @@ export function SiteNavigation() {
           ))}
         </nav>
 
-        <a className="nav-contact" href="#contact">
-          Get in touch
-        </a>
+        <div className="nav-actions">
+          <button
+            className="theme-toggle"
+            type="button"
+            role="switch"
+            aria-checked={isDark}
+            aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+            onClick={toggleTheme}
+          >
+            <span className="theme-toggle-track" aria-hidden="true">
+              <span className="theme-toggle-thumb">{isDark ? <Moon /> : <Sun />}</span>
+            </span>
+            <span className="theme-toggle-label">{isDark ? "Night" : "Light"}</span>
+          </button>
+          <a className="nav-contact" href="#contact">
+            Get in touch
+          </a>
 
-        <button
-          ref={toggleRef}
-          className="menu-toggle"
-          type="button"
-          aria-expanded={isOpen}
-          aria-controls="mobile-navigation"
-          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-          onClick={() => setIsOpen((open) => !open)}
-        >
-          {isOpen ? <Close /> : <Menu />}
-        </button>
+          <button
+            ref={toggleRef}
+            className="menu-toggle"
+            type="button"
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            onClick={() => setIsOpen((open) => !open)}
+          >
+            {isOpen ? <Close /> : <Menu />}
+          </button>
+        </div>
       </div>
 
       <div
@@ -136,6 +173,17 @@ export function SiteNavigation() {
           ))}
         </nav>
         <div className="mobile-menu-contact">
+          <button
+            className="mobile-theme-toggle"
+            type="button"
+            role="switch"
+            aria-checked={isDark}
+            tabIndex={isOpen ? 0 : -1}
+            onClick={toggleTheme}
+          >
+            {isDark ? <Moon /> : <Sun />}
+            <span>{isDark ? "Night theme" : "Light theme"}</span>
+          </button>
           <a href={`mailto:${portfolio.person.email}`} tabIndex={isOpen ? 0 : -1}>
             {portfolio.person.email}
           </a>

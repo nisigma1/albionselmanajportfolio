@@ -74,3 +74,20 @@ export function Close(props: IconProps) {
     </svg>
   );
 }
+
+export function Sun(props: IconProps) {
+  return (
+    <svg {...common} {...props}>
+      <circle cx="12" cy="12" r="3.6" />
+      <path d="M12 2.5v2M12 19.5v2M4.8 4.8l1.4 1.4M17.8 17.8l1.4 1.4M2.5 12h2M19.5 12h2M4.8 19.2l1.4-1.4M17.8 6.2l1.4-1.4" />
+    </svg>
+  );
+}
+
+export function Moon(props: IconProps) {
+  return (
+    <svg {...common} {...props}>
+      <path d="M20.4 15.5A8.4 8.4 0 0 1 8.5 3.6a8.4 8.4 0 1 0 11.9 11.9Z" />
+    </svg>
+  );
+}
