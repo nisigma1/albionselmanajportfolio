@@ -7,6 +7,9 @@ import { Close, Menu, Moon, Sun } from "./icons";
 export function SiteNavigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("profile");
+  const desktopNavigation = portfolio.navigation.filter(
+    (item) => item.sectionId !== "contact",
+  );
   const isDark = useSyncExternalStore(
     (onStoreChange) => {
       window.addEventListener("albion-theme-change", onStoreChange);
@@ -98,14 +101,11 @@ export function SiteNavigation() {
           aria-label={`${portfolio.person.name}, back to top`}
           onClick={closeMenu}
         >
-          <span className="brand-mark" aria-hidden="true">
-            AS
-          </span>
           <span className="brand-name">{portfolio.person.name}</span>
         </a>
 
         <nav className="desktop-nav" aria-label="Primary navigation">
-          {portfolio.navigation.map((item) => (
+          {desktopNavigation.map((item) => (
             <a
               key={item.sectionId}
               href={item.href}
@@ -119,6 +119,9 @@ export function SiteNavigation() {
         </nav>
 
         <div className="nav-actions">
+          <a className="nav-contact" href="#contact">
+            Get in touch
+          </a>
           <button
             className="theme-toggle"
             type="button"
@@ -132,9 +135,6 @@ export function SiteNavigation() {
             </span>
             <span className="theme-toggle-label">{isDark ? "Night" : "Light"}</span>
           </button>
-          <a className="nav-contact" href="#contact">
-            Get in touch
-          </a>
 
           <button
             ref={toggleRef}

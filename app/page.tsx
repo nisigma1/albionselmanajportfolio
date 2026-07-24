@@ -388,9 +388,6 @@ export default function Home() {
       <footer className="site-footer">
         <div className="container">
           <div>
-            <span className="footer-monogram" aria-hidden="true">
-              AS
-            </span>
             <p>
               <strong>{portfolio.person.name}</strong>
               <span>{portfolio.person.title}</span>
