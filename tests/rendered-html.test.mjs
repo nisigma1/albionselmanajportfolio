@@ -35,7 +35,16 @@ test("server-renders the complete verified portfolio", async () => {
   assert.match(html, /selmanajalbion03@gmail.com/);
   assert.match(html, /href="mailto:selmanajalbion03@gmail.com"/);
   assert.match(html, /href="tel:\+38349533890"/);
+  assert.match(html, /src="\/albion-selmanaj-portrait\.jpg"/);
+  assert.match(html, /srcSet="\/albion-selmanaj-portrait\.webp"/);
+  assert.match(html, /alt="Portrait of Albion Selmanaj"/);
+  assert.match(html, /width="1200" height="1600"/);
+  assert.match(
+    html,
+    /rel="canonical" href="https:\/\/albion-selmanaj-finance\.enis-qetaj\.chatgpt\.site\/"/,
+  );
   assert.match(html, /application\/ld\+json/);
+  assert.doesNotMatch(html, /Professional ledger|AS \/ 26/);
   assert.doesNotMatch(
     html,
     /Lorem|testimonial|revenue|Download CV|LinkedIn|GitHub/i,

@@ -34,10 +34,14 @@ function SectionIntro({
 }
 
 export default function Home() {
+  const [firstName, ...lastNameParts] = portfolio.person.name.split(" ");
+  const lastName = lastNameParts.join(" ");
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: portfolio.person.name,
+    url: metadataContent.siteUrl,
+    image: `${metadataContent.siteUrl}/albion-selmanaj-portrait.webp`,
     jobTitle: portfolio.person.title,
     email: `mailto:${portfolio.person.email}`,
     telephone: portfolio.person.phoneDisplay,
@@ -66,12 +70,56 @@ export default function Home() {
         <section className="hero" id="top" aria-labelledby="hero-title">
           <div className="hero-backdrop" aria-hidden="true" />
           <div className="container hero-grid">
-            <div className="hero-copy">
+            <div className="hero-identity">
               <p className="eyebrow">
                 <span aria-hidden="true" />
                 {portfolio.hero.eyebrow}
               </p>
-              <h1 id="hero-title">{portfolio.person.name}</h1>
+              <h1 id="hero-title">
+                <span>{firstName}</span>
+                <span>{lastName}</span>
+              </h1>
+              <div className="hero-role">
+                <span>Professional field</span>
+                <strong>{portfolio.person.title}</strong>
+              </div>
+            </div>
+
+            <figure className="portrait-visual">
+              <div className="portrait-frame">
+                <picture>
+                  <source
+                    srcSet="/albion-selmanaj-portrait.webp"
+                    type="image/webp"
+                  />
+                  <img
+                    src="/albion-selmanaj-portrait.jpg"
+                    width="1200"
+                    height="1600"
+                    alt={`Portrait of ${portfolio.person.name}`}
+                    fetchPriority="high"
+                    decoding="async"
+                  />
+                </picture>
+                <div className="portrait-wash" aria-hidden="true" />
+                <div className="portrait-index" aria-hidden="true">
+                  <span>01</span>
+                  <span>Portfolio / Professional profile</span>
+                </div>
+              </div>
+              <figcaption>
+                <div>
+                  <span>Based in</span>
+                  <strong>{portfolio.person.locationShort}</strong>
+                </div>
+                <div>
+                  <span>Working environment</span>
+                  <strong>U.S. GAAP</strong>
+                </div>
+              </figcaption>
+            </figure>
+
+            <div className="hero-narrative">
               <p className="hero-statement">{portfolio.hero.statement}</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#experience">
@@ -83,43 +131,23 @@ export default function Home() {
                   <ArrowRight />
                 </a>
               </div>
-              <div className="hero-location">
-                <MapPin />
-                <span>{portfolio.person.location}</span>
-              </div>
-            </div>
-
-            <div
-              className="ledger-visual"
-              aria-label="Accounting expertise overview"
-            >
-              <div className="ledger-topline">
-                <span>Professional ledger</span>
-                <span>AS / 26</span>
-              </div>
-              <div className="ledger-monogram" aria-hidden="true">
-                <span>A</span>
-                <span>S</span>
-              </div>
-              <div className="ledger-rows">
-                {portfolio.hero.visualLabels.map((label, index) => (
-                  <div className="ledger-row" key={label}>
-                    <span aria-hidden="true">0{index + 1}</span>
-                    <strong>{label}</strong>
-                    <span className="ledger-rule" aria-hidden="true" />
-                  </div>
-                ))}
-              </div>
-              <div className="ledger-footer">
-                <span>Precision</span>
-                <span>Accountability</span>
-                <span>Accuracy</span>
+              <div className="hero-details">
+                <div className="hero-location">
+                  <MapPin />
+                  <span>{portfolio.person.location}</span>
+                </div>
+                <div>
+                  <span>Current area</span>
+                  <strong>Accounts Payable</strong>
+                </div>
               </div>
             </div>
           </div>
-          <div className="hero-index" aria-hidden="true">
-            <span>Portfolio</span>
-            <span>2026</span>
+          <div className="container hero-expertise" aria-label="Selected expertise">
+            <span className="hero-expertise-label">Selected expertise</span>
+            {portfolio.hero.visualLabels.map((label) => (
+              <span key={label}>{label}</span>
+            ))}
           </div>
         </section>
 

@@ -210,6 +210,7 @@ export const portfolio = {
 } as const;
 
 export const metadataContent = {
+  siteUrl: "https://albion-selmanaj-finance.enis-qetaj.chatgpt.site",
   title: "Albion Selmanaj | Accounting & Finance Specialist",
   description:
     "Portfolio of Albion Selmanaj, an Accounting and Finance specialist with practical experience in Accounts Payable, financial administration, QuickBooks Online, account reconciliation, and U.S. GAAP accounting workflows.",
