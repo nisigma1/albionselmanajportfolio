@@ -16,7 +16,7 @@ export const portfolio = {
     { label: "Contact", href: "#contact", sectionId: "contact" },
   ],
   hero: {
-    eyebrow: "Accounting & Finance Specialist",
+    eyebrow: "Accounting & Finance Specialist | 2026 Portfolio",
     statement:
       "Economics graduate with practical experience in Accounts Payable, General Accounting, financial administration, reconciliations, and financial reporting.",
     visualLabels: [
