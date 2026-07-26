@@ -349,7 +349,11 @@ export default function Home() {
               <p>{portfolio.contact.supporting}</p>
             </div>
             <address className="contact-list">
-              <a href={`mailto:${portfolio.person.email}`}>
+              <a
+                href={portfolio.person.emailHref}
+                target="_blank"
+                rel="noreferrer"
+              >
                 <span className="contact-icon">
                   <Mail />
                 </span>

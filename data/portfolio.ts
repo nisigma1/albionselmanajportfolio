@@ -3,6 +3,8 @@ export const portfolio = {
     name: "Albion Selmanaj",
     title: "Accounting & Finance Specialist",
     email: "selmanajalbion03@gmail.com",
+    emailHref:
+      "https://mail.google.com/mail/?view=cm&fs=1&to=selmanajalbion03%40gmail.com",
     phoneDisplay: "+383 49 533 890",
     phoneHref: "tel:+38349533890",
     location: "Ulpianë, Prishtinë",
