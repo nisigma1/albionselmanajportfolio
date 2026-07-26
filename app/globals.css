@@ -220,6 +220,86 @@ button {
   transform: scaleX(1);
 }
 
+.desktop-section-rail {
+  position: fixed;
+  z-index: 80;
+  top: 50%;
+  left: 18px;
+  transform: translateY(-50%);
+}
+
+.line-sidebar {
+  --sidebar-accent: var(--teal-600);
+  --sidebar-text: var(--slate-600);
+  --sidebar-marker: color-mix(in srgb, var(--slate-500) 64%, transparent);
+  width: 156px;
+  padding-left: 48px;
+}
+
+.line-sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line-sidebar__item {
+  --effect: 0;
+  position: relative;
+  min-height: 18px;
+}
+
+.line-sidebar__item::after {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: -48px;
+  width: calc(22px + var(--effect) * 13px);
+  height: 1px;
+  background: var(--sidebar-marker);
+  content: "";
+  opacity: 0.64;
+}
+
+.line-sidebar__item:last-child::after {
+  display: none;
+}
+
+.line-sidebar__marker {
+  position: absolute;
+  top: 50%;
+  left: -48px;
+  width: calc(34px + var(--effect) * 18px);
+  height: 1px;
+  transform: translateY(-50%);
+  background: color-mix(in srgb, var(--sidebar-accent) calc(var(--effect) * 100%), var(--sidebar-marker));
+}
+
+.line-sidebar__label {
+  display: inline-flex;
+  gap: 8px;
+  align-items: baseline;
+  min-height: 28px;
+  color: color-mix(in srgb, var(--sidebar-accent) calc(var(--effect) * 100%), var(--sidebar-text));
+  font-size: 0.62rem;
+  font-weight: 760;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  transform: translateX(calc(var(--effect) * 14px));
+}
+
+.line-sidebar__label[aria-current="location"] {
+  color: var(--sidebar-accent);
+}
+
+.line-sidebar__index {
+  color: color-mix(in srgb, currentColor 68%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
 .nav-actions {
   display: flex;
   align-items: center;
@@ -742,6 +822,11 @@ html[data-theme="dark"] .portrait-frame img {
 
 html[data-theme="dark"] .button-secondary {
   background: color-mix(in srgb, var(--white) 78%, transparent);
+}
+
+html[data-theme="dark"] .line-sidebar {
+  --sidebar-text: rgba(233, 244, 240, 0.64);
+  --sidebar-marker: rgba(233, 244, 240, 0.28);
 }
 
 /* Shared section elements */
@@ -1450,6 +1535,10 @@ html[data-theme="dark"] .button-secondary {
 
 /* Tablet */
 @media (max-width: 1050px) {
+  .desktop-section-rail {
+    display: none;
+  }
+
   .desktop-nav {
     gap: 18px;
   }

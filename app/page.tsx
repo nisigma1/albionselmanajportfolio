@@ -325,7 +325,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section languages-section" aria-labelledby="languages-title">
+        <section className="section languages-section" id="languages" aria-labelledby="languages-title">
           <div className="container compact-grid">
             <div>
               <div className="section-kicker">

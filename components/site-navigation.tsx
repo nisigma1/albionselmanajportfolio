@@ -3,13 +3,11 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { portfolio } from "@/data/portfolio";
 import { Close, Menu, Moon, Sun } from "./icons";
+import { LineSidebar } from "./line-sidebar";
 
 export function SiteNavigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("profile");
-  const desktopNavigation = portfolio.navigation.filter(
-    (item) => item.sectionId !== "contact",
-  );
   const isDark = useSyncExternalStore(
     (onStoreChange) => {
       window.addEventListener("albion-theme-change", onStoreChange);
@@ -106,7 +104,7 @@ export function SiteNavigation() {
         </a>
 
         <nav className="desktop-nav" aria-label="Primary navigation">
-          {desktopNavigation.map((item) => (
+          {portfolio.navigation.slice(0, 5).map((item) => (
             <a
               key={item.sectionId}
               href={item.href}
@@ -151,6 +149,10 @@ export function SiteNavigation() {
         </div>
       </div>
 
+      <div className="desktop-section-rail">
+        <LineSidebar activeSection={activeSection} items={portfolio.navigation} />
+      </div>
+
       <div
         className={`mobile-menu${isOpen ? " is-open" : ""}`}
         id="mobile-navigation"
@@ -185,7 +187,7 @@ export function SiteNavigation() {
             {isDark ? <Moon /> : <Sun />}
             <span>{isDark ? "Night theme" : "Light theme"}</span>
           </button>
-          <a href={`mailto:${portfolio.person.email}`} tabIndex={isOpen ? 0 : -1}>
+          <a href={portfolio.person.emailHref} target="_blank" rel="noreferrer" tabIndex={isOpen ? 0 : -1}>
             {portfolio.person.email}
           </a>
           <span>{portfolio.person.location}</span>

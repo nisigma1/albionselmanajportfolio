@@ -15,6 +15,7 @@ export const portfolio = {
     { label: "Experience", href: "#experience", sectionId: "experience" },
     { label: "Expertise", href: "#expertise", sectionId: "expertise" },
     { label: "Education", href: "#education", sectionId: "education" },
+    { label: "Languages", href: "#languages", sectionId: "languages" },
     { label: "Contact", href: "#contact", sectionId: "contact" },
   ],
   hero: {
