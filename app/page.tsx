@@ -6,6 +6,7 @@ import {
   MapPin,
   Phone,
 } from "@/components/icons";
+import { Antigravity } from "@/components/antigravity";
 import { metadataContent, portfolio } from "@/data/portfolio";
 
 function SectionIntro({
@@ -69,6 +70,25 @@ export default function Home() {
       <main id="main-content">
         <section className="hero" id="top" aria-labelledby="hero-title">
           <div className="hero-backdrop" aria-hidden="true" />
+          <div className="antigravity-field">
+            <Antigravity
+              count={330}
+              magnetRadius={14}
+              ringRadius={12}
+              waveSpeed={1}
+              waveAmplitude={1.9}
+              particleSize={2}
+              lerpSpeed={0.1}
+              color="#446d34"
+              autoAnimate={false}
+              particleVariance={1}
+              rotationSpeed={0}
+              depthFactor={1}
+              pulseSpeed={3}
+              particleShape="capsule"
+              fieldStrength={10}
+            />
+          </div>
           <div className="container hero-grid">
             <div className="hero-identity">
               <p className="eyebrow">
