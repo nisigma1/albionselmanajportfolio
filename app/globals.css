@@ -4,7 +4,11 @@
   --navy-800: #164754;
   --teal-600: #277d78;
   --teal-500: #3c9a90;
+  --teal-muted: #72b4ae;
   --brass-500: #a8793d;
+  --brass-600: #785f36;
+  --focus-ring: #d59b46;
+  --particle-field: #446d34;
   --ink-950: #14272b;
   --ink-800: #334a4d;
   --slate-600: #667d7e;
@@ -38,7 +42,11 @@ html[data-theme="dark"] {
   --navy-800: #d1e8e1;
   --teal-600: #79c9bc;
   --teal-500: #8adbc9;
+  --teal-muted: #72b4ae;
   --brass-500: #d6ad70;
+  --brass-600: #d6ad70;
+  --focus-ring: #e8b764;
+  --particle-field: #79c9bc;
   --ink-950: #e8f1ee;
   --ink-800: #bfd0cc;
   --slate-600: #9bb0ad;
@@ -104,7 +112,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid #d59b46;
+  outline: 3px solid var(--focus-ring);
   outline-offset: 4px;
 }
 
@@ -260,6 +268,7 @@ button {
   background: var(--sidebar-marker);
   content: "";
   opacity: 0.64;
+  transition: width 180ms ease;
 }
 
 .line-sidebar__item:last-child::after {
@@ -274,6 +283,7 @@ button {
   height: 1px;
   transform: translateY(-50%);
   background: color-mix(in srgb, var(--sidebar-accent) calc(var(--effect) * 100%), var(--sidebar-marker));
+  transition: width 180ms ease, background-color 180ms ease;
 }
 
 .line-sidebar__label {
@@ -288,6 +298,7 @@ button {
   line-height: 1.2;
   text-transform: uppercase;
   transform: translateX(calc(var(--effect) * 14px));
+  transition: color 180ms ease, transform 180ms ease;
 }
 
 .line-sidebar__label[aria-current="location"] {
@@ -788,8 +799,8 @@ html[data-theme="dark"] .antigravity-field::after {
 }
 
 html[data-theme="dark"] .expertise-section {
-  background: #132b31;
-  color: #e9f4f0;
+  background: color-mix(in srgb, var(--paper-deep) 82%, var(--navy-900));
+  color: var(--navy-900);
 }
 
 html[data-theme="dark"] .contact-section,
@@ -1119,7 +1130,7 @@ html[data-theme="dark"] .line-sidebar {
 }
 
 .expertise-section .section-kicker {
-  color: #72b4ae;
+  color: var(--teal-muted);
 }
 
 .expertise-section .section-kicker span:first-child,
@@ -1274,7 +1285,7 @@ html[data-theme="dark"] .line-sidebar {
 .certification-row > div:first-child span {
   display: inline-block;
   margin-top: 10px;
-  color: #785f36;
+  color: var(--brass-600);
   font-size: 0.62rem;
   font-weight: 730;
   letter-spacing: 0.1em;
@@ -1405,7 +1416,7 @@ html[data-theme="dark"] .line-sidebar {
 }
 
 .section-kicker-light {
-  color: #72b4ae;
+  color: var(--teal-muted);
 }
 
 .section-kicker-light span:first-child {
@@ -1449,7 +1460,7 @@ html[data-theme="dark"] .line-sidebar {
 
 .contact-list > a:hover {
   padding-inline: 10px;
-  color: #8cc2be;
+  color: var(--teal-500);
 }
 
 .contact-list .contact-icon {

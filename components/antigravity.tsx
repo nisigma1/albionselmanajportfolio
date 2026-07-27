@@ -41,7 +41,7 @@ export function Antigravity({
   waveAmplitude = 1.9,
   particleSize = 2,
   lerpSpeed = 0.1,
-  color = "#446d34",
+  color,
   autoAnimate = false,
   particleVariance = 1,
   rotationSpeed = 0,
@@ -73,6 +73,9 @@ export function Antigravity({
       x: 0,
       y: 0,
     };
+
+    const particleColor = color || getComputedStyle(canvas).getPropertyValue("--particle-field").trim() || "#446d34";
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const createParticles = () => {
       particles = Array.from({ length: count }, (_, index) => {
@@ -129,7 +132,7 @@ export function Antigravity({
       context.translate(particle.x, particle.y);
       context.rotate(particle.angle);
       context.globalAlpha = alpha;
-      context.fillStyle = color;
+      context.fillStyle = particleColor;
       context.beginPath();
       context.roundRect(-length / 2, -radius, length, radius * 2, radius);
       context.fill();
@@ -138,7 +141,7 @@ export function Antigravity({
 
     const drawCircle = (particle: Particle, alpha: number) => {
       context.globalAlpha = alpha;
-      context.fillStyle = color;
+      context.fillStyle = particleColor;
       context.beginPath();
       context.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
       context.fill();
@@ -203,17 +206,30 @@ export function Antigravity({
       frameId = window.requestAnimationFrame(render);
     };
 
+    const handleResize = () => {
+      resize();
+      if (prefersReducedMotion) {
+        render();
+        window.cancelAnimationFrame(frameId);
+      }
+    };
+
     resize();
     canvas.addEventListener("pointermove", handlePointerMove);
     canvas.addEventListener("pointerleave", handlePointerLeave);
-    window.addEventListener("resize", resize);
-    frameId = window.requestAnimationFrame(render);
+    window.addEventListener("resize", handleResize);
+    if (prefersReducedMotion) {
+      render();
+      window.cancelAnimationFrame(frameId);
+    } else {
+      frameId = window.requestAnimationFrame(render);
+    }
 
     return () => {
       window.cancelAnimationFrame(frameId);
       canvas.removeEventListener("pointermove", handlePointerMove);
       canvas.removeEventListener("pointerleave", handlePointerLeave);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", handleResize);
     };
   }, [
     autoAnimate,

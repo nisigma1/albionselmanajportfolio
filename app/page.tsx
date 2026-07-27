@@ -79,7 +79,6 @@ export default function Home() {
               waveAmplitude={1.9}
               particleSize={2}
               lerpSpeed={0.1}
-              color="#446d34"
               autoAnimate={false}
               particleVariance={1}
               rotationSpeed={0}
@@ -108,6 +107,7 @@ export default function Home() {
             <figure className="portrait-visual">
               <div className="portrait-frame">
                 <picture>
+                  <source srcSet="/albion-selmanaj-portrait.webp" type="image/webp" />
                   <img
                     src="/albion-selmanaj-portrait-square.jpg"
                     width="960"

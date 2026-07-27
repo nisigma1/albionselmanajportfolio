@@ -33,7 +33,7 @@ test("server-renders the complete verified portfolio", async () => {
   assert.match(html, /KAF Institute/);
   assert.match(html, /PAC-Consulting/);
   assert.match(html, /selmanajalbion03@gmail.com/);
-  assert.match(html, /href="mailto:selmanajalbion03@gmail.com"/);
+  assert.match(html, /href="https:\/\/mail\.google\.com\/mail\/\?view=cm&amp;fs=1&amp;to=selmanajalbion03%40gmail\.com"/);
   assert.match(html, /href="tel:\+38349533890"/);
   assert.match(html, /src="\/albion-selmanaj-portrait-square\.jpg"/);
   assert.match(html, /alt="Portrait of Albion Selmanaj"/);
@@ -58,7 +58,7 @@ test("navigation anchors resolve to existing sections", async () => {
     ctx,
   );
   const html = await response.text();
-  for (const id of ["profile", "experience", "expertise", "education", "contact"]) {
+  for (const id of ["profile", "experience", "expertise", "education", "languages", "contact"]) {
     assert.match(html, new RegExp(`href="#${id}"`));
     assert.match(html, new RegExp(`id="${id}"`));
   }

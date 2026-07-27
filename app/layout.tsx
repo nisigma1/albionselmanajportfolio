@@ -22,12 +22,18 @@ export const metadata: Metadata = {
     lastName: "Selmanaj",
     images: [
       {
-        url: "/albion-selmanaj-portrait-square.jpg",
-        width: 960,
-        height: 960,
-        alt: `Portrait of ${portfolio.person.name}`,
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: `${portfolio.person.name}, Accounting & Finance Specialist`,
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: metadataContent.title,
+    description: metadataContent.description,
+    images: ["/og.png"],
   },
   robots: {
     index: true,
