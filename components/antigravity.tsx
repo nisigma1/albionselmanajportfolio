@@ -67,6 +67,8 @@ export function Antigravity({
     let width = 0;
     let height = 0;
     let time = 0;
+    let previousTime = 0;
+    let isVisible = true;
     let particles: Particle[] = [];
     const pointer = {
       active: false,
@@ -74,13 +76,17 @@ export function Antigravity({
       y: 0,
     };
 
-    const particleColor = color || getComputedStyle(canvas).getPropertyValue("--particle-field").trim() || "#446d34";
+    let particleColor =
+      color ||
+      getComputedStyle(canvas).getPropertyValue("--particle-field").trim() ||
+      "#446d34";
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const createParticles = () => {
-      particles = Array.from({ length: count }, (_, index) => {
+      const effectiveCount = width < 620 ? Math.min(count, 180) : count;
+      particles = Array.from({ length: effectiveCount }, (_, index) => {
         const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-        const radius = Math.sqrt((index + 0.5) / count);
+        const radius = Math.sqrt((index + 0.5) / effectiveCount);
         const theta = index * goldenAngle;
         const targetX = width / 2 + Math.cos(theta) * radius * width * 0.46;
         const targetY = height / 2 + Math.sin(theta) * radius * height * 0.46;
@@ -101,9 +107,9 @@ export function Antigravity({
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
+      const ratio = Math.min(window.devicePixelRatio || 1, width < 620 ? 1.5 : 2);
       canvas.width = Math.floor(width * ratio);
       canvas.height = Math.floor(height * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -147,8 +153,18 @@ export function Antigravity({
       context.fill();
     };
 
-    const render = () => {
-      time += 0.016;
+    const render = (timestamp = 0) => {
+      if (!isVisible || document.hidden) {
+        frameId = 0;
+        previousTime = 0;
+        return;
+      }
+
+      const elapsed = previousTime
+        ? Math.min((timestamp - previousTime) / 1000, 0.032)
+        : 0.016;
+      previousTime = timestamp;
+      time += elapsed;
       context.clearRect(0, 0, width, height);
       context.globalCompositeOperation = "source-over";
 
@@ -206,23 +222,73 @@ export function Antigravity({
       frameId = window.requestAnimationFrame(render);
     };
 
+    const drawStillFrame = () => {
+      render();
+      window.cancelAnimationFrame(frameId);
+      frameId = 0;
+    };
+
     const handleResize = () => {
       resize();
       if (prefersReducedMotion) {
-        render();
-        window.cancelAnimationFrame(frameId);
+        drawStillFrame();
       }
     };
+
+    const startAnimation = () => {
+      if (prefersReducedMotion || frameId || !isVisible || document.hidden) {
+        return;
+      }
+      previousTime = 0;
+      frameId = window.requestAnimationFrame(render);
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        window.cancelAnimationFrame(frameId);
+        frameId = 0;
+        previousTime = 0;
+      } else {
+        startAnimation();
+      }
+    };
+
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry?.isIntersecting ?? true;
+        if (isVisible) {
+          startAnimation();
+        } else {
+          window.cancelAnimationFrame(frameId);
+          frameId = 0;
+          previousTime = 0;
+        }
+      },
+      { rootMargin: "160px" },
+    );
+
+    const themeObserver = new MutationObserver(() => {
+      if (!color) {
+        particleColor =
+          getComputedStyle(canvas).getPropertyValue("--particle-field").trim() ||
+          particleColor;
+      }
+    });
 
     resize();
     canvas.addEventListener("pointermove", handlePointerMove);
     canvas.addEventListener("pointerleave", handlePointerLeave);
     window.addEventListener("resize", handleResize);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    intersectionObserver.observe(canvas);
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
     if (prefersReducedMotion) {
-      render();
-      window.cancelAnimationFrame(frameId);
+      drawStillFrame();
     } else {
-      frameId = window.requestAnimationFrame(render);
+      startAnimation();
     }
 
     return () => {
@@ -230,6 +296,9 @@ export function Antigravity({
       canvas.removeEventListener("pointermove", handlePointerMove);
       canvas.removeEventListener("pointerleave", handlePointerLeave);
       window.removeEventListener("resize", handleResize);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      intersectionObserver.disconnect();
+      themeObserver.disconnect();
     };
   }, [
     autoAnimate,

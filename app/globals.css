@@ -9,6 +9,16 @@
   --brass-600: #785f36;
   --focus-ring: #d59b46;
   --particle-field: #446d34;
+  --led-blue: #2563eb;
+  --led-cyan: #67e8f9;
+  --led-white: #f0f9ff;
+  --led-track: rgba(37, 99, 235, 0.2);
+  --led-glow: rgba(37, 99, 235, 0.62);
+  --button-secondary-surface: rgba(255, 253, 248, 0.55);
+  --portrait-caption: rgba(7, 27, 34, 0.82);
+  --portrait-caption-dark: rgba(6, 17, 20, 0.86);
+  --portrait-label: rgba(255, 255, 255, 0.88);
+  --portrait-shadow-text: rgba(8, 29, 36, 0.45);
   --ink-950: #14272b;
   --ink-800: #334a4d;
   --slate-600: #667d7e;
@@ -32,6 +42,19 @@
   --container: 1240px;
   --radius-sm: 5px;
   --radius-md: 12px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --text-micro: 0.64rem;
+  --text-label: 0.72rem;
+  --text-small: 0.82rem;
+  --text-body: 1rem;
   --shadow-soft: 0 28px 80px rgba(7, 27, 34, 0.15);
   --shadow-card: 0 18px 50px rgba(7, 27, 34, 0.08);
 }
@@ -47,6 +70,16 @@ html[data-theme="dark"] {
   --brass-600: #d6ad70;
   --focus-ring: #e8b764;
   --particle-field: #79c9bc;
+  --led-blue: #3b82f6;
+  --led-cyan: #7dd3fc;
+  --led-white: #f0f9ff;
+  --led-track: rgba(59, 130, 246, 0.24);
+  --led-glow: rgba(59, 130, 246, 0.72);
+  --button-secondary-surface: rgba(19, 35, 41, 0.78);
+  --portrait-caption: rgba(6, 17, 20, 0.86);
+  --portrait-caption-dark: rgba(6, 17, 20, 0.9);
+  --portrait-label: rgba(246, 255, 251, 0.9);
+  --portrait-shadow-text: rgba(2, 10, 14, 0.62);
   --ink-950: #e8f1ee;
   --ink-800: #bfd0cc;
   --slate-600: #9bb0ad;
@@ -65,6 +98,18 @@ html[data-theme="dark"] {
   --toggle-icon: #0b1b20;
   --shadow-soft: 0 28px 80px rgba(0, 0, 0, 0.38);
   --shadow-card: 0 18px 50px rgba(0, 0, 0, 0.28);
+}
+
+@property --portrait-led-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes portrait-led-orbit {
+  to {
+    --portrait-led-angle: 360deg;
+  }
 }
 
 *,
@@ -605,7 +650,7 @@ button {
 
 .button-secondary {
   border-color: var(--line);
-  background: rgba(255, 253, 248, 0.55);
+  background: var(--button-secondary-surface);
   color: var(--navy-900);
 }
 
@@ -650,6 +695,7 @@ button {
 }
 
 .portrait-visual {
+  --portrait-led-angle: 0deg;
   position: relative;
   grid-area: portrait;
   align-self: center;
@@ -661,6 +707,53 @@ button {
   margin: 0 0 0 auto;
   box-shadow: var(--shadow-soft);
   background: var(--paper-deep);
+  isolation: isolate;
+  contain: layout paint;
+}
+
+.portrait-visual::before,
+.portrait-visual::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  content: "";
+}
+
+.portrait-visual::before {
+  z-index: 8;
+  padding: 3px;
+  background: conic-gradient(
+    from var(--portrait-led-angle),
+    transparent 0deg 245deg,
+    var(--led-track) 270deg,
+    var(--led-blue) 296deg,
+    var(--led-cyan) 320deg,
+    var(--led-white) 333deg,
+    var(--led-cyan) 344deg,
+    transparent 360deg
+  );
+  filter:
+    drop-shadow(0 0 5px var(--led-glow))
+    drop-shadow(0 0 13px color-mix(in srgb, var(--led-glow) 72%, transparent));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: portrait-led-orbit 3.8s linear infinite;
+  will-change: background;
+}
+
+.portrait-visual::after {
+  z-index: 7;
+  border: 1px solid color-mix(in srgb, var(--led-blue) 35%, transparent);
+  box-shadow:
+    inset 0 0 18px color-mix(in srgb, var(--led-blue) 9%, transparent),
+    0 0 22px color-mix(in srgb, var(--led-glow) 18%, transparent);
 }
 
 .portrait-frame {
@@ -699,13 +792,13 @@ button {
   display: flex;
   justify-content: space-between;
   padding: 18px 20px;
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--portrait-label);
   font-family: var(--font-mono);
   font-size: 0.59rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  text-shadow: 0 1px 5px rgba(8, 29, 36, 0.45);
+  text-shadow: 0 1px 5px var(--portrait-shadow-text);
 }
 
 .portrait-visual figcaption {
@@ -718,7 +811,7 @@ button {
   gap: 0;
   align-items: center;
   min-height: 76px;
-  background: rgba(7, 27, 34, 0.82);
+  background: var(--portrait-caption);
   color: var(--inverse-text);
 }
 
@@ -824,7 +917,7 @@ html[data-theme="dark"] .contact-list small {
 }
 
 html[data-theme="dark"] .portrait-visual figcaption {
-  background: rgba(6, 17, 20, 0.86);
+  background: var(--portrait-caption-dark);
 }
 
 html[data-theme="dark"] .portrait-frame img {

@@ -10,7 +10,7 @@ type LineSidebarItem = {
 
 type LineSidebarProps = {
   activeSection: string;
-  items: LineSidebarItem[];
+  items: readonly LineSidebarItem[];
 };
 
 const smooth = (value: number) => value * value * (3 - 2 * value);
