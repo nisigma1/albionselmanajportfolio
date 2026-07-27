@@ -247,7 +247,7 @@ button {
 .line-sidebar__list {
   display: flex;
   flex-direction: column;
-  gap: 17px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -256,12 +256,12 @@ button {
 .line-sidebar__item {
   --effect: 0;
   position: relative;
-  min-height: 18px;
+  min-height: 44px;
 }
 
 .line-sidebar__item::after {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 4px);
   left: -48px;
   width: calc(22px + var(--effect) * 13px);
   height: 1px;
@@ -290,7 +290,7 @@ button {
   display: inline-flex;
   gap: 8px;
   align-items: baseline;
-  min-height: 28px;
+  min-height: 44px;
   color: color-mix(in srgb, var(--sidebar-accent) calc(var(--effect) * 100%), var(--sidebar-text));
   font-size: 0.62rem;
   font-weight: 760;
@@ -782,7 +782,7 @@ button {
 
 /* Theme-specific surfaces */
 html[data-theme="dark"] .hero {
-  background: linear-gradient(135deg, #0d171b 0%, #10272c 100%);
+  background: linear-gradient(135deg, var(--paper) 0%, color-mix(in srgb, var(--paper-deep) 74%, var(--teal-600)) 100%);
 }
 
 html[data-theme="dark"] .hero-backdrop {
@@ -805,7 +805,7 @@ html[data-theme="dark"] .expertise-section {
 
 html[data-theme="dark"] .contact-section,
 html[data-theme="dark"] .site-footer {
-  background: #061114;
+  background: var(--navy-950);
 }
 
 html[data-theme="dark"] .contact-section,
@@ -1026,7 +1026,7 @@ html[data-theme="dark"] .line-sidebar {
   align-items: center;
   gap: 7px;
   margin-top: 12px;
-  color: #785f36;
+  color: var(--brass-600);
   font-size: 0.67rem;
   font-weight: 740;
   letter-spacing: 0.11em;
