@@ -9,11 +9,11 @@
   --brass-600: #785f36;
   --focus-ring: #d59b46;
   --particle-field: #446d34;
-  --led-blue: #2563eb;
-  --led-cyan: #67e8f9;
-  --led-white: #f0f9ff;
-  --led-track: rgba(37, 99, 235, 0.2);
-  --led-glow: rgba(37, 99, 235, 0.62);
+  --led-green: #2f8f45;
+  --led-mint: #86efac;
+  --led-white: #f0fff5;
+  --led-track: rgba(47, 143, 69, 0.2);
+  --led-glow: rgba(47, 143, 69, 0.64);
   --button-secondary-surface: rgba(255, 253, 248, 0.55);
   --portrait-caption: rgba(7, 27, 34, 0.82);
   --portrait-caption-dark: rgba(6, 17, 20, 0.86);
@@ -70,11 +70,11 @@ html[data-theme="dark"] {
   --brass-600: #d6ad70;
   --focus-ring: #e8b764;
   --particle-field: #79c9bc;
-  --led-blue: #3b82f6;
-  --led-cyan: #7dd3fc;
-  --led-white: #f0f9ff;
-  --led-track: rgba(59, 130, 246, 0.24);
-  --led-glow: rgba(59, 130, 246, 0.72);
+  --led-green: #5fd075;
+  --led-mint: #bbf7d0;
+  --led-white: #f0fff5;
+  --led-track: rgba(95, 208, 117, 0.22);
+  --led-glow: rgba(95, 208, 117, 0.72);
   --button-secondary-surface: rgba(19, 35, 41, 0.78);
   --portrait-caption: rgba(6, 17, 20, 0.86);
   --portrait-caption-dark: rgba(6, 17, 20, 0.9);
@@ -727,10 +727,10 @@ button {
     from var(--portrait-led-angle),
     transparent 0deg 245deg,
     var(--led-track) 270deg,
-    var(--led-blue) 296deg,
-    var(--led-cyan) 320deg,
+    var(--led-green) 296deg,
+    var(--led-mint) 320deg,
     var(--led-white) 333deg,
-    var(--led-cyan) 344deg,
+    var(--led-mint) 344deg,
     transparent 360deg
   );
   filter:
@@ -750,9 +750,9 @@ button {
 
 .portrait-visual::after {
   z-index: 7;
-  border: 1px solid color-mix(in srgb, var(--led-blue) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--led-green) 35%, transparent);
   box-shadow:
-    inset 0 0 18px color-mix(in srgb, var(--led-blue) 9%, transparent),
+    inset 0 0 18px color-mix(in srgb, var(--led-green) 9%, transparent),
     0 0 22px color-mix(in srgb, var(--led-glow) 18%, transparent);
 }
 
