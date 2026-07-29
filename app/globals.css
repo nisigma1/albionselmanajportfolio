@@ -1401,7 +1401,8 @@ html[data-theme="dark"] .line-sidebar {
   max-width: 12ch;
   margin-top: 38px;
   font-size: 3.8rem;
-  overflow-wrap: break-word;
+  overflow-wrap: normal;
+  word-break: normal;
   text-wrap: balance;
 }
 
@@ -2110,6 +2111,11 @@ html[data-theme="dark"] .line-sidebar {
     line-height: 1.02;
   }
 
+  .compact-grid h2 {
+    max-width: none;
+    font-size: 2.35rem;
+  }
+
   .section-kicker {
     padding-top: 0;
   }
@@ -2206,9 +2212,12 @@ html[data-theme="dark"] .line-sidebar {
     font-size: 3.45rem;
   }
 
-  .section-intro h2,
-  .compact-grid h2 {
+  .section-intro h2 {
     font-size: 2.45rem;
+  }
+
+  .compact-grid h2 {
+    font-size: 2.15rem;
   }
 
   .contact-heading h2 {
