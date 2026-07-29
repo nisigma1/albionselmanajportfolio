@@ -276,7 +276,7 @@ button {
   position: fixed;
   z-index: 80;
   top: 50%;
-  left: 8px;
+  left: 6px;
   transform: translateY(-50%);
 }
 
@@ -284,8 +284,8 @@ button {
   --sidebar-accent: var(--teal-600);
   --sidebar-text: var(--slate-600);
   --sidebar-marker: color-mix(in srgb, var(--slate-500) 64%, transparent);
-  width: 88px;
-  padding-left: 28px;
+  width: 80px;
+  padding-left: 26px;
 }
 
 .line-sidebar__list {
@@ -305,7 +305,7 @@ button {
 .line-sidebar__item::after {
   position: absolute;
   top: calc(100% + 4px);
-  left: -28px;
+  left: -26px;
   width: 12px;
   height: 1px;
   background: var(--sidebar-marker);
@@ -321,7 +321,7 @@ button {
 .line-sidebar__marker {
   position: absolute;
   top: 50%;
-  left: -28px;
+  left: -26px;
   width: 20px;
   height: 1px;
   transform: translateY(-50%);
@@ -331,14 +331,16 @@ button {
 
 .line-sidebar__label {
   display: inline-flex;
-  gap: 5px;
-  align-items: baseline;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  align-items: flex-start;
   min-height: 40px;
   color: var(--sidebar-text);
-  font-size: 0.56rem;
+  font-size: 0.52rem;
   font-weight: 760;
   letter-spacing: 0.06em;
-  line-height: 1.2;
+  line-height: 1;
   text-transform: uppercase;
   transform: none;
   transition: color 180ms ease, transform 180ms ease;
