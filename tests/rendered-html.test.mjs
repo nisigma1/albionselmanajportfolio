@@ -40,7 +40,7 @@ test("server-renders the complete verified portfolio", async () => {
   assert.match(html, /width="960" height="960"/);
   assert.match(
     html,
-    /rel="canonical" href="https:\/\/albion-selmanaj-finance\.enis-qetaj\.chatgpt\.site\/"/,
+    /rel="canonical" href="https:\/\/www\.albionselmanaj\.com\/"/,
   );
   assert.match(html, /application\/ld\+json/);
   assert.doesNotMatch(html, /Professional ledger|AS \/ 26/);
