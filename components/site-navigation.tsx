@@ -21,8 +21,7 @@ export function SiteNavigation() {
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("albion-theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const nextTheme = savedTheme === "dark" || (!savedTheme && prefersDark) ? "dark" : "light";
+    const nextTheme = savedTheme === "light" ? "light" : "dark";
     document.documentElement.dataset.theme = nextTheme;
     window.dispatchEvent(new Event("albion-theme-change"));
   }, []);

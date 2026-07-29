@@ -132,7 +132,6 @@ html[data-theme="dark"] {
 body {
   margin: 0;
   min-width: 320px;
-  overflow-x: clip;
   background: var(--paper);
   color: var(--ink-950);
   font-family: var(--font-sans);
@@ -277,7 +276,7 @@ button {
   position: fixed;
   z-index: 80;
   top: 50%;
-  left: 18px;
+  left: 8px;
   transform: translateY(-50%);
 }
 
@@ -285,30 +284,29 @@ button {
   --sidebar-accent: var(--teal-600);
   --sidebar-text: var(--slate-600);
   --sidebar-marker: color-mix(in srgb, var(--slate-500) 64%, transparent);
-  width: 156px;
-  padding-left: 48px;
+  width: 88px;
+  padding-left: 28px;
 }
 
 .line-sidebar__list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .line-sidebar__item {
-  --effect: 0;
   position: relative;
-  min-height: 44px;
+  min-height: 40px;
 }
 
 .line-sidebar__item::after {
   position: absolute;
   top: calc(100% + 4px);
-  left: -48px;
-  width: calc(22px + var(--effect) * 13px);
+  left: -28px;
+  width: 12px;
   height: 1px;
   background: var(--sidebar-marker);
   content: "";
@@ -323,30 +321,40 @@ button {
 .line-sidebar__marker {
   position: absolute;
   top: 50%;
-  left: -48px;
-  width: calc(34px + var(--effect) * 18px);
+  left: -28px;
+  width: 20px;
   height: 1px;
   transform: translateY(-50%);
-  background: color-mix(in srgb, var(--sidebar-accent) calc(var(--effect) * 100%), var(--sidebar-marker));
+  background: var(--sidebar-marker);
   transition: width 180ms ease, background-color 180ms ease;
 }
 
 .line-sidebar__label {
   display: inline-flex;
-  gap: 8px;
+  gap: 5px;
   align-items: baseline;
-  min-height: 44px;
-  color: color-mix(in srgb, var(--sidebar-accent) calc(var(--effect) * 100%), var(--sidebar-text));
-  font-size: 0.62rem;
+  min-height: 40px;
+  color: var(--sidebar-text);
+  font-size: 0.56rem;
   font-weight: 760;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   line-height: 1.2;
   text-transform: uppercase;
-  transform: translateX(calc(var(--effect) * 14px));
+  transform: none;
   transition: color 180ms ease, transform 180ms ease;
 }
 
 .line-sidebar__label[aria-current="location"] {
+  color: var(--sidebar-accent);
+}
+
+.line-sidebar__item:has(.line-sidebar__label[aria-current="location"]) .line-sidebar__marker,
+.line-sidebar__item:hover .line-sidebar__marker {
+  width: 28px;
+  background: var(--sidebar-accent);
+}
+
+.line-sidebar__item:hover .line-sidebar__label {
   color: var(--sidebar-accent);
 }
 
@@ -551,7 +559,7 @@ button {
   margin: 0;
   color: var(--navy-900);
   font-family: var(--font-display);
-  font-size: 7rem;
+  font-size: 6.7rem;
   font-weight: 720;
   letter-spacing: 0;
   line-height: 0.9;
@@ -1093,15 +1101,6 @@ html[data-theme="dark"] .line-sidebar {
   background: var(--teal-600);
 }
 
-.timeline-entry.is-current .timeline-marker {
-  border-color: var(--brass-500);
-  box-shadow: 0 0 0 6px rgba(167, 137, 88, 0.1);
-}
-
-.timeline-entry.is-current .timeline-marker span {
-  background: var(--brass-500);
-}
-
 .timeline-meta {
   padding-right: 48px;
 }
@@ -1112,26 +1111,6 @@ html[data-theme="dark"] .line-sidebar {
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-}
-
-.timeline-meta > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 12px;
-  color: var(--brass-600);
-  font-size: 0.67rem;
-  font-weight: 740;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-}
-
-.timeline-meta > span::before {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--brass-500);
-  content: "";
 }
 
 .timeline-content {
@@ -1417,8 +1396,11 @@ html[data-theme="dark"] .line-sidebar {
 }
 
 .compact-grid h2 {
+  max-width: 12ch;
   margin-top: 38px;
-  font-size: 4.1rem;
+  font-size: 3.8rem;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 .language-list {
@@ -1638,11 +1620,13 @@ html[data-theme="dark"] .line-sidebar {
 }
 
 /* Tablet */
-@media (max-width: 1050px) {
+@media (max-width: 1439px) {
   .desktop-section-rail {
     display: none;
   }
+}
 
+@media (max-width: 1050px) {
   .desktop-nav {
     gap: 18px;
   }
@@ -1653,7 +1637,7 @@ html[data-theme="dark"] .line-sidebar {
   }
 
   .hero h1 {
-    font-size: 6.2rem;
+    font-size: 5.4rem;
   }
 
   .portrait-visual {
@@ -1687,6 +1671,11 @@ html[data-theme="dark"] .line-sidebar {
   .role {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+
+  .section-intro h2,
+  .compact-grid h2 {
+    font-size: 4rem;
   }
 }
 
@@ -1747,11 +1736,12 @@ html[data-theme="dark"] .line-sidebar {
     bottom: auto;
     left: 0;
     display: flex;
-    width: 100vw;
+    width: 100%;
     height: calc(100dvh - var(--header-height));
     visibility: hidden;
     flex-direction: column;
     justify-content: space-between;
+    overflow-y: auto;
     padding: 26px max(18px, calc((100vw - var(--container)) / 2)) 30px;
     transform: translateY(-10px);
     opacity: 0;
@@ -1849,7 +1839,7 @@ html[data-theme="dark"] .line-sidebar {
   }
 
   .hero h1 {
-    font-size: 5.6rem;
+    font-size: 5rem;
   }
 
   .hero-statement {
@@ -1967,6 +1957,7 @@ html[data-theme="dark"] .line-sidebar {
 
   .compact-grid {
     align-items: start;
+    gap: 72px;
   }
 
   .contact-section::after {
@@ -2113,7 +2104,8 @@ html[data-theme="dark"] .line-sidebar {
 
   .section-intro h2,
   .compact-grid h2 {
-    font-size: 3.25rem;
+    font-size: 2.85rem;
+    line-height: 1.02;
   }
 
   .section-kicker {
@@ -2179,7 +2171,7 @@ html[data-theme="dark"] .line-sidebar {
   }
 
   .contact-heading h2 {
-    font-size: 4.2rem;
+    font-size: 3.6rem;
   }
 
   .contact-list > a,
@@ -2209,7 +2201,16 @@ html[data-theme="dark"] .line-sidebar {
   }
 
   .hero h1 {
-    font-size: 3.7rem;
+    font-size: 3.45rem;
+  }
+
+  .section-intro h2,
+  .compact-grid h2 {
+    font-size: 2.45rem;
+  }
+
+  .contact-heading h2 {
+    font-size: 3.15rem;
   }
 
   .portrait-visual figcaption {
@@ -2223,12 +2224,6 @@ html[data-theme="dark"] .line-sidebar {
   .portrait-visual figcaption div + div {
     border-top: 1px solid var(--line-dark);
     border-left: 0;
-  }
-
-  .timeline-meta {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 8px;
   }
 
   .contact-list strong {
@@ -2263,8 +2258,7 @@ html[data-theme="dark"] .line-sidebar {
 
 @media (forced-colors: active) {
   .button-primary,
-  .timeline-marker span,
-  .timeline-meta > span::before {
+  .timeline-marker span {
     forced-color-adjust: none;
   }
 }

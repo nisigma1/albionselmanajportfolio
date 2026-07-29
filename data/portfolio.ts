@@ -38,7 +38,7 @@ export const portfolio = {
     ],
     summary: [
       { label: "Focus", value: "Accounting and Finance" },
-      { label: "Current area", value: "Accounts Payable" },
+      { label: "Primary focus", value: "Accounts Payable" },
       { label: "Working environment", value: "U.S. GAAP" },
       { label: "Location", value: "Prishtinë, Kosovo" },
     ],
@@ -46,8 +46,7 @@ export const portfolio = {
   experience: [
     {
       company: "Hellocare by Solaborate",
-      period: "2026–Present",
-      current: true,
+      period: "8/1/2026",
       roles: [
         {
           title: "Accounting Intern",
@@ -65,7 +64,6 @@ export const portfolio = {
     {
       company: "BKT Kosova",
       period: "2024–2025",
-      current: false,
       roles: [
         {
           title: "General Administration Intern",
@@ -184,7 +182,7 @@ export const portfolio = {
       institution: "KAF Institute",
       program: "Accounting Technician Program",
       detail: "ACCA-Based Curriculum",
-      period: "2025–Present",
+      period: "2025–Ongoing",
       ongoing: true,
     },
     {

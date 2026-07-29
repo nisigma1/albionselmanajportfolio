@@ -72,7 +72,7 @@ export default function Home() {
           <div className="hero-backdrop" aria-hidden="true" />
           <div className="antigravity-field">
             <Antigravity
-              count={330}
+              count={150}
               magnetRadius={14}
               ringRadius={12}
               waveSpeed={1}
@@ -155,7 +155,7 @@ export default function Home() {
                   <span>{portfolio.person.location}</span>
                 </div>
                 <div>
-                  <span>Current area</span>
+                  <span>Primary focus</span>
                   <strong>Accounts Payable</strong>
                 </div>
               </div>
@@ -204,16 +204,12 @@ export default function Home() {
             />
             <div className="timeline">
               {portfolio.experience.map((entry) => (
-                <article
-                  className={`timeline-entry${entry.current ? " is-current" : ""}`}
-                  key={entry.company}
-                >
+                <article className="timeline-entry" key={entry.company}>
                   <div className="timeline-marker" aria-hidden="true">
                     <span />
                   </div>
                   <div className="timeline-meta">
                     <p>{entry.period}</p>
-                    {entry.current ? <span>Current</span> : null}
                   </div>
                   <div className="timeline-content">
                     <h3>{entry.company}</h3>

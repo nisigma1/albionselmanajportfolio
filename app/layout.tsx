@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     lastName: "Selmanaj",
     images: [
       {
-        url: "/og.png",
+        url: "/og.jpg",
         width: 1200,
         height: 630,
         alt: `${portfolio.person.name}, Accounting & Finance Specialist`,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: metadataContent.title,
     description: metadataContent.description,
-    images: ["/og.png"],
+    images: ["/og.jpg"],
   },
   robots: {
     index: true,
@@ -57,7 +57,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(()=>{try{const s=localStorage.getItem("albion-theme");const d=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=s||(d?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}})()`,
+            __html: `(()=>{try{const s=localStorage.getItem("albion-theme");document.documentElement.dataset.theme=s==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}})()`,
           }}
         />
       </head>

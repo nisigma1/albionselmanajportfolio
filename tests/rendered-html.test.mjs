@@ -27,7 +27,8 @@ test("server-renders the complete verified portfolio", async () => {
   assert.match(html, /Accounting &amp; Finance Specialist/);
   assert.match(html, /Hellocare by Solaborate/);
   assert.match(html, /BKT Kosova/);
-  assert.match(html, /2026–Present/);
+  assert.match(html, /8\/1\/2026/);
+  assert.doesNotMatch(html, /Present|Current/);
   assert.match(html, /2024–2025/);
   assert.match(html, /University of Prishtina “Hasan Prishtina”/);
   assert.match(html, /KAF Institute/);

@@ -64,6 +64,7 @@ export function Antigravity({
     }
 
     let frameId = 0;
+    let lastFrameTime = 0;
     let width = 0;
     let height = 0;
     let time = 0;
@@ -83,7 +84,7 @@ export function Antigravity({
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const createParticles = () => {
-      const effectiveCount = width < 620 ? Math.min(count, 180) : count;
+      const effectiveCount = width < 620 ? Math.min(count, 72) : count;
       particles = Array.from({ length: effectiveCount }, (_, index) => {
         const goldenAngle = Math.PI * (3 - Math.sqrt(5));
         const radius = Math.sqrt((index + 0.5) / effectiveCount);
@@ -109,7 +110,7 @@ export function Antigravity({
       const rect = canvas.getBoundingClientRect();
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
-      const ratio = Math.min(window.devicePixelRatio || 1, width < 620 ? 1.5 : 2);
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * ratio);
       canvas.height = Math.floor(height * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -159,6 +160,12 @@ export function Antigravity({
         previousTime = 0;
         return;
       }
+
+      if (timestamp - lastFrameTime < 32) {
+        frameId = window.requestAnimationFrame(render);
+        return;
+      }
+      lastFrameTime = timestamp;
 
       const elapsed = previousTime
         ? Math.min((timestamp - previousTime) / 1000, 0.032)
@@ -240,6 +247,7 @@ export function Antigravity({
         return;
       }
       previousTime = 0;
+      lastFrameTime = 0;
       frameId = window.requestAnimationFrame(render);
     };
 
@@ -248,6 +256,7 @@ export function Antigravity({
         window.cancelAnimationFrame(frameId);
         frameId = 0;
         previousTime = 0;
+        lastFrameTime = 0;
       } else {
         startAnimation();
       }
@@ -262,6 +271,7 @@ export function Antigravity({
           window.cancelAnimationFrame(frameId);
           frameId = 0;
           previousTime = 0;
+          lastFrameTime = 0;
         }
       },
       { rootMargin: "160px" },
