@@ -131,7 +131,6 @@ html[data-theme="dark"] {
 
 body {
   margin: 0;
-  min-width: 320px;
   background: var(--paper);
   color: var(--ink-950);
   font-family: var(--font-sans);
