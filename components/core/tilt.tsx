@@ -31,8 +31,8 @@ export function Tilt({
     window.cancelAnimationFrame(frameRef.current);
     const element = elementRef.current;
     if (!element) return;
-    element.style.setProperty("--tilt-x", "0deg");
-    element.style.setProperty("--tilt-y", "0deg");
+    element.style.transform =
+      "perspective(1100px) rotateX(0deg) rotateY(0deg)";
   };
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
@@ -52,14 +52,10 @@ export function Tilt({
 
     window.cancelAnimationFrame(frameRef.current);
     frameRef.current = window.requestAnimationFrame(() => {
-      element.style.setProperty(
-        "--tilt-x",
-        `${y * rotationFactor * -direction}deg`,
-      );
-      element.style.setProperty(
-        "--tilt-y",
-        `${x * rotationFactor * direction}deg`,
-      );
+      const rotateX = y * rotationFactor * -direction;
+      const rotateY = x * rotationFactor * direction;
+      element.style.transform =
+        `perspective(1100px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
     });
   };
 
@@ -79,8 +75,7 @@ export function Tilt({
       onPointerCancel={reset}
       style={
         {
-          "--tilt-x": "0deg",
-          "--tilt-y": "0deg",
+          transform: "perspective(1100px) rotateX(0deg) rotateY(0deg)",
         } as CSSProperties
       }
     >
