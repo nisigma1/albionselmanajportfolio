@@ -36,10 +36,7 @@ export function Tilt({
   };
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (
-      event.pointerType === "touch" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 
@@ -76,6 +73,7 @@ export function Tilt({
       style={
         {
           transform: "perspective(1100px) rotateX(0deg) rotateY(0deg)",
+          touchAction: "pan-y",
         } as CSSProperties
       }
     >
