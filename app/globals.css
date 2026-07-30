@@ -703,17 +703,29 @@ button {
   font-weight: 720;
 }
 
-.portrait-visual {
-  --portrait-led-angle: 0deg;
-  position: relative;
+.portrait-tilt {
   grid-area: portrait;
   align-self: center;
   width: min(100%, 500px);
+  margin-left: auto;
+  transform:
+    perspective(1100px)
+    rotateX(var(--tilt-x))
+    rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+  transition: transform 180ms ease-out;
+  will-change: transform;
+}
+
+.portrait-visual {
+  --portrait-led-angle: 0deg;
+  position: relative;
+  width: 100%;
   aspect-ratio: 1;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--ink-950) 18%, transparent);
   border-radius: 8px;
-  margin: 0 0 0 auto;
+  margin: 0;
   box-shadow: var(--shadow-soft);
   background: var(--paper-deep);
   isolation: isolate;
@@ -1643,6 +1655,10 @@ html[data-theme="dark"] .line-sidebar {
   }
 
   .portrait-visual {
+    max-width: none;
+  }
+
+  .portrait-tilt {
     max-width: 480px;
   }
 
@@ -1848,7 +1864,7 @@ html[data-theme="dark"] .line-sidebar {
     max-width: 660px;
   }
 
-  .portrait-visual {
+  .portrait-tilt {
     width: min(100%, 620px);
     max-width: none;
     margin: 0;
@@ -2053,8 +2069,8 @@ html[data-theme="dark"] .line-sidebar {
     border-left: 0;
   }
 
-  .portrait-visual {
-    width: calc(100% + 1px);
+  .portrait-tilt {
+    width: 100%;
   }
 
   .portrait-index {

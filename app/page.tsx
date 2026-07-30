@@ -7,6 +7,7 @@ import {
   Phone,
 } from "@/components/icons";
 import { Antigravity } from "@/components/antigravity";
+import { Tilt } from "@/components/core/tilt";
 import { metadataContent, portfolio } from "@/data/portfolio";
 
 function SectionIntro({
@@ -104,38 +105,44 @@ export default function Home() {
               </div>
             </div>
 
-            <figure className="portrait-visual">
-              <div className="portrait-frame">
-                <picture>
-                  <source srcSet="/albion-selmanaj-portrait.webp" type="image/webp" />
-                  <img
-                    src="/albion-selmanaj-portrait-square.jpg"
-                    width="960"
-                    height="960"
-                    alt={`Portrait of ${portfolio.person.name}`}
-                    fetchPriority="high"
-                    loading="eager"
-                    decoding="async"
-                    sizes="(max-width: 860px) calc(100vw - 36px), 500px"
-                  />
-                </picture>
-                <div className="portrait-wash" aria-hidden="true" />
-                <div className="portrait-index" aria-hidden="true">
-                  <span>01</span>
-                  <span>Portfolio / Professional profile</span>
+            <Tilt
+              className="portrait-tilt"
+              rotationFactor={8}
+              isReverse
+            >
+              <figure className="portrait-visual">
+                <div className="portrait-frame">
+                  <picture>
+                    <source srcSet="/albion-selmanaj-portrait.webp" type="image/webp" />
+                    <img
+                      src="/albion-selmanaj-portrait-square.jpg"
+                      width="960"
+                      height="960"
+                      alt={`Portrait of ${portfolio.person.name}`}
+                      fetchPriority="high"
+                      loading="eager"
+                      decoding="async"
+                      sizes="(max-width: 860px) calc(100vw - 36px), 500px"
+                    />
+                  </picture>
+                  <div className="portrait-wash" aria-hidden="true" />
+                  <div className="portrait-index" aria-hidden="true">
+                    <span>01</span>
+                    <span>Portfolio / Professional profile</span>
+                  </div>
                 </div>
-              </div>
-              <figcaption>
-                <div>
-                  <span>Based in</span>
-                  <strong>{portfolio.person.locationShort}</strong>
-                </div>
-                <div>
-                  <span>Working environment</span>
-                  <strong>U.S. GAAP</strong>
-                </div>
-              </figcaption>
-            </figure>
+                <figcaption>
+                  <div>
+                    <span>Based in</span>
+                    <strong>{portfolio.person.locationShort}</strong>
+                  </div>
+                  <div>
+                    <span>Working environment</span>
+                    <strong>U.S. GAAP</strong>
+                  </div>
+                </figcaption>
+              </figure>
+            </Tilt>
 
             <div className="hero-narrative">
               <p className="hero-statement">{portfolio.hero.statement}</p>
