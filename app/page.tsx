@@ -420,6 +420,10 @@ export default function Home() {
           </div>
           <p>{portfolio.person.locationShort}</p>
           <a href="#top">Back to top ↑</a>
+          <p className="footer-credit">
+            Designed &amp; developed by{" "}
+            <a href="https://www.malera.studio/">Malera Studio</a>
+          </p>
         </div>
       </footer>
 

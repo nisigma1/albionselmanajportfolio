@@ -1633,6 +1633,27 @@ html[data-theme="dark"] .line-sidebar {
   font-weight: 650;
 }
 
+.site-footer .container > .footer-credit {
+  display: block;
+  grid-column: 1 / -1;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.site-footer .footer-credit a {
+  display: inline-flex;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer .footer-credit a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
 /* Tablet */
 @media (max-width: 1439px) {
   .desktop-section-rail {
