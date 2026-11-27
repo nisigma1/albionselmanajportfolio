@@ -45,6 +45,16 @@ export const portfolio = {
   },
   experience: [
     {
+      company: "Everett Sky and Core Group",
+      period: "August 2026–Present",
+      roles: [
+        {
+          title: "Accountant",
+          responsibilities: [],
+        },
+      ],
+    },
+    {
       company: "Hellocare by Solaborate",
       period: "8/1/2026",
       roles: [
