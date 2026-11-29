@@ -40,7 +40,7 @@ test("server-renders the complete verified portfolio", async () => {
   assert.match(html, /selmanajalbion03@gmail.com/);
   assert.match(html, /href="https:\/\/mail\.google\.com\/mail\/\?view=cm&amp;fs=1&amp;to=selmanajalbion03%40gmail\.com"/);
   assert.match(html, /href="tel:\+38349533890"/);
-  assert.match(html, /src="\/albion-selmanaj-portrait-square\.jpg"/);
+  assert.match(html, /src="\/albion-selmanaj-portrait-2026\.jpg"/);
   assert.match(html, /alt="Portrait of Albion Selmanaj"/);
   assert.match(html, /width="960" height="960"/);
   assert.match(

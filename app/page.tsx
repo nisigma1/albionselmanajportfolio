@@ -43,7 +43,7 @@ export default function Home() {
     "@type": "Person",
     name: portfolio.person.name,
     url: metadataContent.siteUrl,
-    image: `${metadataContent.siteUrl}/albion-selmanaj-portrait-square.jpg`,
+    image: `${metadataContent.siteUrl}/albion-selmanaj-portrait-2026.jpg`,
     jobTitle: portfolio.person.title,
     email: `mailto:${portfolio.person.email}`,
     telephone: portfolio.person.phoneDisplay,
@@ -113,9 +113,9 @@ export default function Home() {
               <figure className="portrait-visual">
                 <div className="portrait-frame">
                   <picture>
-                    <source srcSet="/albion-selmanaj-portrait.webp" type="image/webp" />
+                    <source srcSet="/albion-selmanaj-portrait-2026.webp" type="image/webp" />
                     <img
-                      src="/albion-selmanaj-portrait-square.jpg"
+                      src="/albion-selmanaj-portrait-2026.jpg"
                       width="960"
                       height="960"
                       alt={`Portrait of ${portfolio.person.name}`}
