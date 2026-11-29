@@ -21,7 +21,7 @@ export function Tilt({
   className,
   isReverse,
   isRevese,
-  rotationFactor = 8,
+  rotationFactor = 4,
 }: TiltProps) {
   const elementRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef(0);
@@ -42,15 +42,18 @@ export function Tilt({
 
     const element = elementRef.current;
     if (!element) return;
-    const bounds = element.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    // Measure the stationary wrapper so the animation cannot amplify itself.
+    const bounds = event.currentTarget.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    const x = Math.max(-0.5, Math.min(0.5, (event.clientX - bounds.left) / bounds.width - 0.5));
+    const y = Math.max(-0.5, Math.min(0.5, (event.clientY - bounds.top) / bounds.height - 0.5));
     const direction = reverse ? -1 : 1;
+    const strength = rotationFactor * (event.pointerType === "touch" ? 0.5 : 1);
 
     window.cancelAnimationFrame(frameRef.current);
     frameRef.current = window.requestAnimationFrame(() => {
-      const rotateX = y * rotationFactor * -direction;
-      const rotateY = x * rotationFactor * direction;
+      const rotateX = y * strength * -direction;
+      const rotateY = x * strength * direction;
       element.style.transform =
         `perspective(1100px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
     });
@@ -65,19 +68,25 @@ export function Tilt({
 
   return (
     <div
-      ref={elementRef}
       className={className}
+      onPointerDown={handlePointerMove}
       onPointerMove={handlePointerMove}
+      onPointerUp={reset}
       onPointerLeave={reset}
       onPointerCancel={reset}
-      style={
-        {
-          transform: "perspective(1100px) rotateX(0deg) rotateY(0deg)",
-          touchAction: "pan-y",
-        } as CSSProperties
-      }
+      style={{ touchAction: "pan-y pinch-zoom" }}
     >
-      {children}
+      <div
+        ref={elementRef}
+        className="tilt-surface"
+        style={
+          {
+            transform: "perspective(1100px) rotateX(0deg) rotateY(0deg)",
+          } as CSSProperties
+        }
+      >
+        {children}
+      </div>
     </div>
   );
 }

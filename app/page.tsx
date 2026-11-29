@@ -107,7 +107,7 @@ export default function Home() {
 
             <Tilt
               className="portrait-tilt"
-              rotationFactor={8}
+              rotationFactor={4}
               isReverse
             >
               <figure className="portrait-visual">
@@ -222,7 +222,10 @@ export default function Home() {
                     <h3>{entry.company}</h3>
                     <div className="role-list">
                       {entry.roles.map((role, roleIndex) => (
-                        <div className="role" key={role.title}>
+                        <div
+                          className={role.responsibilities.length ? "role" : "role role-summary"}
+                          key={role.title}
+                        >
                           <div className="role-heading">
                             <span aria-hidden="true">
                               {String(roleIndex + 1).padStart(2, "0")}
@@ -234,11 +237,13 @@ export default function Home() {
                               ) : null}
                             </div>
                           </div>
-                          <ul>
-                            {role.responsibilities.map((responsibility) => (
-                              <li key={responsibility}>{responsibility}</li>
-                            ))}
-                          </ul>
+                          {role.responsibilities.length > 0 ? (
+                            <ul>
+                              {role.responsibilities.map((responsibility) => (
+                                <li key={responsibility}>{responsibility}</li>
+                              ))}
+                            </ul>
+                          ) : null}
                         </div>
                       ))}
                     </div>

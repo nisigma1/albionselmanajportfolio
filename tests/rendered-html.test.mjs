@@ -27,8 +27,12 @@ test("server-renders the complete verified portfolio", async () => {
   assert.match(html, /Accounting &amp; Finance Specialist/);
   assert.match(html, /Hellocare by Solaborate/);
   assert.match(html, /BKT Kosova/);
-  assert.match(html, /8\/1\/2026/);
-  assert.doesNotMatch(html, /Present|Current/);
+  assert.match(html, /Everett Sky and Core Group/);
+  assert.match(html, /August 2026–Present/);
+  const hellocare = html.match(/<article class="timeline-entry">(?:(?!<\/article>)[\s\S])*Hellocare by Solaborate(?:(?!<\/article>)[\s\S])*<\/article>/)?.[0];
+  assert.ok(hellocare, "Hellocare experience is rendered");
+  assert.match(hellocare, /Until July 2026/);
+  assert.doesNotMatch(hellocare, /Present|Current|8\/1\/2026/);
   assert.match(html, /2024–2025/);
   assert.match(html, /University of Prishtina “Hasan Prishtina”/);
   assert.match(html, /KAF Institute/);

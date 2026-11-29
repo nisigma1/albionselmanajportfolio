@@ -56,7 +56,7 @@ export const portfolio = {
     },
     {
       company: "Hellocare by Solaborate",
-      period: "8/1/2026",
+      period: "Until July 2026",
       roles: [
         {
           title: "Accounting Intern",
